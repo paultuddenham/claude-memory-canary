@@ -1,4 +1,5 @@
 # Memory Canary for Claude Code (free)
+[![selftest](https://github.com/paultuddenham/claude-memory-canary/actions/workflows/selftest.yml/badge.svg)](https://github.com/paultuddenham/claude-memory-canary/actions/workflows/selftest.yml)
 
 One Python file that proves your Claude Code sessions on two machines really share
 memory. If you sync notes between a desktop and a laptop through a git repo, this
@@ -40,13 +41,10 @@ private).
 
 Exit code 0 = PASS, 1 = FAIL, so it can run from a scheduler or a monitor.
 
-## The full kit
+## More
 
-Tudlab Code: Memory turns this into a working setup: a session-start pull and
-stop-hook push of your private memory repo with a merge-never-clobber policy,
-Claude Code memory notes that travel by tag, lessons loaded by topic the first time
-a session needs them, a promote job for long-term notes, and a 19-page guide.
 Write-up of the design: https://tudlab.com/memory
-US$29: https://gumroad.com/l/tudlab-code-memory
+
+The real setup it comes from, drawn as one map with real counts: https://tudlab.com/answers/home-run-by-ai-agents-map
 
 MIT licence.
