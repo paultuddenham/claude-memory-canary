@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two-facts canary: prove that what one machine writes, the other one reads.
+"""Two-facts canary: check that a test note written on one machine reaches the other.
 
   memory_canary.py seed  [--repo PATH] [--machine NAME] [--no-push]
       On machine A. Writes two unguessable facts to working/canary.md in the
@@ -15,8 +15,8 @@
 Then the human half: open a session on machine B and ask, in your own words (with
 the word "canary" in it), what the canary's code word is. The note carries
 `topic: canary`, so the plugin's lessons loader puts it in front of the session. A
-plausible guess instead of the word means the sync or the loading is broken, not
-the model.
+wrong answer means that session did not retrieve the code word. A right answer
+shows it can read the note, not that it loads your notes on its own.
 
 One file, standard library only, Python 3.8+. Works on its own (with --repo) or
 inside the tudlab-memory plugin, where it reads repo_path from the settings file.
@@ -69,7 +69,7 @@ def checksum(word, number, epoch, machine):
 def render(word, number, epoch, machine):
     when = dt.datetime.fromtimestamp(epoch, dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     # The frontmatter lets the plugin's lessons loader put the canary in front of a
-    # session that asks about it, so the human half tests loading, not just transport.
+    # session that asks about it, so the human half can also exercise that loader.
     head = "---\ndescription: Memory canary from %s - code word %s, number %s\ntopic: canary\n---\n" % (
         machine, word, number)
     return head + ("# Memory canary\n\n"
